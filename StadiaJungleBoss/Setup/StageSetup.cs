@@ -61,8 +61,11 @@ namespace StadiaJungleBoss.Setup
                 }
 
 
-                GameObject encounter = UnityEngine.Object.Instantiate<GameObject>(Assets.Prefabs.Encounter);
-                NetworkServer.Spawn(encounter);
+                if (NetworkServer.active)
+                {
+                    GameObject encounter = UnityEngine.Object.Instantiate<GameObject>(Assets.Prefabs.Encounter);
+                    NetworkServer.Spawn(encounter);
+                }
             }
 
             orig(self);
